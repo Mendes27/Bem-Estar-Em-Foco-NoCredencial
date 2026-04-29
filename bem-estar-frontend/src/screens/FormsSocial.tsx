@@ -2,7 +2,6 @@
 import React, { useState } from "react";
 import { View, Text, TouchableOpacity, StyleSheet, TextInput, ScrollView, ActivityIndicator, Alert } from "react-native";
 import { useNavigation } from "@react-navigation/native";
-import { api } from "../services/api";
 
 type AnswersSocial = {
   step1: { contatos?: string; frequencia?: string; isolado?: string };
@@ -54,19 +53,21 @@ Retorne recomendações práticas e sugestões simples de ações para melhorar 
 `;
   };
 
-  const handleSubmit = async () => {
-    setLoading(true);
-    try {
-      const prompt = buildPrompt(answers);
-      const res = await api.post("/gerarResultado", { section: "fisico", answers, prompt });
-      const recommendations = res.data.recommendations || res.data;
-      navigation.navigate("Result", { result: recommendations });
-    } catch (err) {
-      console.error(err);
-      Alert.alert("Erro", "Não foi possível gerar recomendações.");
-    } finally {
-      setLoading(false);
-    }
+  const handleSubmit = () => {
+    const mock = `Com base nas suas respostas sobre saúde social, aqui estão algumas recomendações:
+
+• Fortaleça vínculos existentes: Entre em contato com pessoas que você não vê há tempo. Uma mensagem simples pode ser o começo de uma boa conversa.
+
+• Expanda sua rede: Considere participar de grupos com interesses em comum — cursos, clubes, grupos de voluntariado ou comunidades online.
+
+• Qualidade vs. quantidade: Invista em relacionamentos que trazem bem-estar, reciprocidade e apoio mútuo.
+
+• Reduza o isolamento: Se sentir dificuldade de se conectar, comece pequeno — um café com um conhecido, uma mensagem para um amigo antigo.
+
+• Redes digitais: Use as redes sociais de forma consciente. Prefira interações presenciais sempre que possível.
+
+Conexões significativas são essenciais para a saúde e felicidade!`;
+    navigation.navigate("Result", { result: mock });
   };
 
   const StepNav = (

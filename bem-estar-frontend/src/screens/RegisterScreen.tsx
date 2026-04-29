@@ -13,9 +13,6 @@ import {
 import { useNavigation } from "@react-navigation/native";
 import { NativeStackNavigationProp } from "@react-navigation/native-stack";
 import { RootStackParamList } from "../navigation/AppNavigator";
-import { api } from "../services/api";
-import { signInWithCustomToken } from "firebase/auth";
-import { auth } from "../services/firebase";
 import * as WebBrowser from "expo-web-browser";
 
 WebBrowser.maybeCompleteAuthSession();
@@ -46,7 +43,7 @@ export default function RegisterScreen() {
     ]).start(() => navigation.navigate("Login"));
   };
 
-  const handleRegister = async () => {
+  const handleRegister = () => {
     if (!email || !password || !name) {
       alert("Preencha todos os campos!");
       return;
@@ -55,28 +52,7 @@ export default function RegisterScreen() {
       alert("A senha deve ter pelo menos 6 caracteres.");
       return;
     }
-
-    setLoading(true);
-    try {
-      const res = await api.post("/register", {
-        email,
-        password,
-        displayName: name,
-      });
-
-      const { customToken } = res.data;
-      if (!customToken) throw new Error("Token inválido do servidor.");
-
-      await signInWithCustomToken(auth, customToken);
-
-      // Mostra o balão de sucesso
-      showNotification();
-    } catch (err: any) {
-      console.error(err);
-      alert("Erro ao cadastrar: " + (err.response?.data?.error || err.message));
-    } finally {
-      setLoading(false);
-    }
+    showNotification();
   };
 
   return (

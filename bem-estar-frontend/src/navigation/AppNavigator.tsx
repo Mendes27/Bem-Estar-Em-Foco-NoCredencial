@@ -13,7 +13,10 @@ import HomeScreen from '../screens/HomeScreen';
 export type RootStackParamList = {
   Login: undefined;
   Register: undefined;
-  Form: undefined;
+  Home: undefined;
+  FormsFisico: undefined;
+  FormsMental: undefined;
+  FormsSocial: undefined;
   Result: { result: string };
 };
 

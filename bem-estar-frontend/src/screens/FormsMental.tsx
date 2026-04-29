@@ -2,7 +2,6 @@
 import React, { useState } from "react";
 import { View, Text, TouchableOpacity, StyleSheet, TextInput, ScrollView, ActivityIndicator, Alert } from "react-native";
 import { useNavigation } from "@react-navigation/native";
-import { api } from "../services/api";
 
 type AnswersMental = {
   step1: { humor?: string; stress?: string; energia?: string };
@@ -54,19 +53,19 @@ ETAPA 4 - Objetivos:
 `;
   };
 
-  const handleSubmit = async () => {
-    setLoading(true);
-    try {
-      const prompt = buildPrompt(answers);
-      const res = await api.post("/gerarResultado", { section: "fisico", answers, prompt });
-      const recommendations = res.data.recommendations || res.data;
-      navigation.navigate("Result", { result: recommendations });
-    } catch (err) {
-      console.error(err);
-      Alert.alert("Erro", "Não foi possível gerar recomendações.");
-    } finally {
-      setLoading(false);
-    }
+  const handleSubmit = () => {
+    const mock = `Com base nas suas respostas sobre saúde mental, aqui estão algumas recomendações:
+
+• Gerenciamento do estresse: Experimente técnicas de respiração profunda ou meditação guiada por 5 a 10 minutos ao dia.
+
+• Qualidade do sono: Crie uma rotina noturna relaxante. Evite cafeína após as 14h e mantenha horários regulares de sono.
+
+• Conexão social: Mantenha contato com pessoas que você gosta. Compartilhar sentimentos com amigos ou familiares alivia o peso emocional.
+
+• Autocuidado: Reserve tempo para atividades que trazem prazer. Hobbies, leitura, música e caminhadas na natureza ajudam a recarregar as energias.
+
+• Ajuda profissional: Se a ansiedade ou tristeza estiverem interferindo na sua rotina, considere conversar com um psicólogo.`;
+    navigation.navigate("Result", { result: mock });
   };
 
   const StepNav = (

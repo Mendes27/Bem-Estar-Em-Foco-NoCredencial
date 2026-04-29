@@ -13,7 +13,6 @@ import {
 import { useNavigation } from "@react-navigation/native";
 import { NativeStackNavigationProp } from "@react-navigation/native-stack";
 import { RootStackParamList } from "../navigation/AppNavigator";
-import { api } from "../services/api";
 
 type AnswersFisico = {
   step1: {
@@ -85,20 +84,19 @@ Por favor, retorne em formato de texto corrido com bullet points e sugestões pr
 `;
   };
 
-  const handleSubmit = async () => {
-    setLoading(true);
-    try {
-      const prompt = buildPrompt(answers);
-      const res = await api.post("/gerarResultado", { section: "fisico", answers, prompt });
-      const recommendations = res.data.recommendations || res.data; // tolerância a formatos
-      // navegar para tela de resultado (assumindo que exista ResultScreen que aceita param 'text')
-      navigation.navigate("Result", { result: recommendations });
-    } catch (err: any) {
-      console.error(err);
-      Alert.alert("Erro", "Não foi possível gerar recomendações. Tente novamente.");
-    } finally {
-      setLoading(false);
-    }
+  const handleSubmit = () => {
+    const mock = `Com base nas suas respostas sobre saúde física, aqui estão algumas recomendações:
+
+• Sono: Tente manter uma rotina regular, dormindo entre 7 a 9 horas por noite. Evite telas 1 hora antes de dormir.
+
+• Exercício: Procure se movimentar pelo menos 30 minutos por dia. Caminhada, natação ou yoga são ótimas opções para começar.
+
+• Alimentação: Priorize alimentos naturais, frutas e vegetais. Tente beber pelo menos 2 litros de água por dia.
+
+• Bem-estar geral: Ouça seu corpo. Se sentir dores ou desconfortos, consulte um profissional de saúde antes de intensificar qualquer atividade.
+
+Lembre-se: pequenas mudanças consistentes fazem grande diferença ao longo do tempo!`;
+    navigation.navigate("Result", { result: mock });
   };
 
   const StepNav = (

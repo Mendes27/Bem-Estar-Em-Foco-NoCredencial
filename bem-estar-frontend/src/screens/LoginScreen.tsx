@@ -12,8 +12,6 @@ import {
 import { useNavigation } from "@react-navigation/native";
 import { NativeStackNavigationProp } from "@react-navigation/native-stack";
 import { RootStackParamList } from "../navigation/AppNavigator";
-import { signInWithEmailAndPassword } from "firebase/auth";
-import { auth } from "../services/firebase";
 import { LinearGradient } from "expo-linear-gradient";
 
 export default function LoginScreen() {
@@ -23,17 +21,8 @@ export default function LoginScreen() {
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
 
-  const handleLogin = async () => {
-    setLoading(true);
-    try {
-      await signInWithEmailAndPassword(auth, email, password);
-      navigation.navigate("Home");
-    } catch (err: any) {
-      console.error(err);
-      alert("Erro ao fazer login: " + (err.message || err));
-    } finally {
-      setLoading(false);
-    }
+  const handleLogin = () => {
+    navigation.navigate("Home");
   };
 
   return (
